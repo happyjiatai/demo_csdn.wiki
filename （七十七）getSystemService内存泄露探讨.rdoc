@@ -11,13 +11,13 @@
 
 
 ## 1.2 SystemServiceRegistry
-``    /**`
-`     * Gets a system service from a given context.`
-`     */`
-`    public static Object getSystemService(ContextImpl ctx, String name) {`
-`        ServiceFetcher<?> fetcher = SYSTEM_SERVICE_FETCHERS.get(name);`
-`        return fetcher != null ? fetcher.getService(ctx) : null;`
-`    }`
+    /**
+     * Gets a system service from a given context.
+     */
+    public static Object getSystemService(ContextImpl ctx, String name) {
+        ServiceFetcher<?> fetcher = SYSTEM_SERVICE_FETCHERS.get(name);
+        return fetcher != null ? fetcher.getService(ctx) : null;
+    }
 这边其实是获取的先前的缓存，但是有个前提是ctx是一样的才可以，也就是说一个应用的两个activity传递各自的context是不会得到复用的，使用ApplicationContext才可以得到复用。
 
 `/**`
